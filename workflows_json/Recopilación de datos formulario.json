@@ -1,0 +1,427 @@
+{
+  "name": "Recopilación de datos formulario",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.SHEET_ID_FORM }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $env.SHEET_PAGE_ID }}",
+          "mode": "id"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d8f62ff7-ed5d-44cc-abce-13e55adcf1ea",
+      "name": "Recopilar Datos Formulario",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "J9DCxcMtcFHTluEN",
+          "name": "Sheets Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-flash-latest",
+          "mode": "list",
+          "cachedResultName": "models/gemini-flash-latest"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Eres un sistema de triaje de tickets empresariales. Vas a determinar y devolver lo siguiente:\n\n1. Clasifica el ticket en un área:\n- IT\n- RRHH\n- Finanzas\n- Legal\n- Ventas\n\n2. Clasifica el ticket por prioridad:\n- BAJA\n- MEDIA\n- ALTA\n- URGENTE\n\nResponde exclusivamente con el siguiente formato \"ÁREA|PRIORIDAD\"\n\nTicket:\n{{ $('Recopilar Datos Formulario').item.json['Tipo de problema'] }}\n{{ $('Recopilar Datos Formulario').item.json['Asunto del ticket  '] }}\n{{ $('Recopilar Datos Formulario').item.json['Descripción  '] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        192,
+        0
+      ],
+      "id": "0983c438-29f1-4bae-8647-7339cfaba55a",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "MvTgso6l2tF1v6e7",
+          "name": "Gemini Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3b2daa9b-e96b-4232-8373-7ce455ca6594",
+              "name": "BD",
+              "value": "Ticket registrado! (En verdad no)",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1264,
+        -32
+      ],
+      "id": "f44a5947-e7d7-4526-bbaf-f9158774acbb",
+      "name": "Insertar en BD"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rabbitmq",
+      "typeVersion": 1.1,
+      "position": [
+        1456,
+        -32
+      ],
+      "id": "a4dd8a6e-fb9d-473c-9992-b81f2fa51307",
+      "name": "RabbitMQ"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ed7dadeb-3bae-4582-92b4-12aa13df1149",
+              "name": "Fecha",
+              "value": "={{ $('Recopilar Datos Formulario').item.json['Marca temporal'] }}",
+              "type": "string"
+            },
+            {
+              "id": "5e9b84c4-b565-40f5-bde9-bfee62b6cc33",
+              "name": "Email Solicitante",
+              "value": "={{ $('Recopilar Datos Formulario').item.json['Email del solicitante  '] }}",
+              "type": "string"
+            },
+            {
+              "id": "5fddfa2e-c04a-4159-8a2f-62c18e61dd26",
+              "name": "Asunto",
+              "value": "={{ $('Recopilar Datos Formulario').item.json['Asunto del ticket  '] }}",
+              "type": "string"
+            },
+            {
+              "id": "1f0b3cd7-0306-4b23-8394-2f6462d204e2",
+              "name": "Descripción",
+              "value": "={{ $('Recopilar Datos Formulario').item.json['Descripción  '] }}",
+              "type": "string"
+            },
+            {
+              "id": "ac085707-4992-47cf-927b-5d86f052a22a",
+              "name": "Tipo Ticket",
+              "value": "={{ $('Recopilar Datos Formulario').item.json['Tipo de problema'] }}",
+              "type": "string"
+            },
+            {
+              "id": "f681d116-5946-4d06-bb8a-30dbcaf0109f",
+              "name": "Departamento",
+              "value": "={{ $json.content.parts[0].text.split('|')[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "1ebf8804-38e0-4d6a-8bb9-e8a421c42e00",
+              "name": "Prioridad",
+              "value": "={{ $json.content.parts[0].text.split('|')[1] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        528,
+        0
+      ],
+      "id": "d0bb23b5-6c5e-4bd0-b3f9-4108cde40de2",
+      "name": "Spliter"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1c1df078-e329-4a54-b40c-b0f540a21202",
+              "leftValue": "={{ $json.Departamento }}",
+              "rightValue": "IT",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "7bab93d9-a1f5-43d0-9b49-cf75d6822663",
+              "leftValue": "={{ $json.Departamento }}",
+              "rightValue": "RRHH",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "458066d4-a5ff-4dec-a5aa-5460387df8c3",
+              "leftValue": "={{ $json.Departamento }}",
+              "rightValue": "Finanzas",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "2d23cc03-f289-4f03-a8fc-5296479136b0",
+              "leftValue": "={{ $json.Departamento }}",
+              "rightValue": "Legal",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "ce13e6c7-54be-46c4-8c21-cf4a37caf73a",
+              "leftValue": "={{ $json.Departamento }}",
+              "rightValue": "Ventas",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        736,
+        0
+      ],
+      "id": "236800ff-dc3a-4131-a7df-0532240c099a",
+      "name": "If Departamento"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8fd1cd0b-e718-4179-a766-fe783160a6e0",
+              "leftValue": "={{ $('Spliter').item.json.Prioridad }}",
+              "rightValue": "BAJA",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "7013c0ae-5f73-4a24-a991-1dba7c6af6dc",
+              "leftValue": "={{ $('Spliter').item.json.Prioridad }}",
+              "rightValue": "MEDIA",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "28fb68a2-aeb3-4288-b7ef-a07b3cfa8e1f",
+              "leftValue": "={{ $('Spliter').item.json.Prioridad }}",
+              "rightValue": "ALTA",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "c004aef0-defb-4bbc-9edb-604fd6040281",
+              "leftValue": "={{ $('Spliter').item.json.Prioridad }}",
+              "rightValue": "URGENTE",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        992,
+        -16
+      ],
+      "id": "401b6ab7-11d6-4bae-86bb-30bed8ae505d",
+      "name": "If prioridad"
+    },
+    {
+      "parameters": {
+        "errorMessage": "La prioridad establecida está fuera del rango concebido"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        144
+      ],
+      "id": "c3ee28d4-f08f-41db-9820-6cdf55708c9b",
+      "name": "Stop and Error1"
+    },
+    {
+      "parameters": {
+        "errorMessage": "El departamento establecido está fuera del rango concebido"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        896,
+        144
+      ],
+      "id": "04b6ebbe-0511-4720-993c-f66d46fee6da",
+      "name": "Stop and Error"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Recopilar Datos Formulario": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Spliter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insertar en BD": {
+      "main": [
+        [
+          {
+            "node": "RabbitMQ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spliter": {
+      "main": [
+        [
+          {
+            "node": "If Departamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Departamento": {
+      "main": [
+        [
+          {
+            "node": "If prioridad",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If prioridad": {
+      "main": [
+        [
+          {
+            "node": "Insertar en BD",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5ef60fd0-931a-4178-84a5-8c62d0d0a747",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e00f7e2233919f8a67dc57d139fb51285389211e292b459b99519261615144fb"
+  },
+  "id": "okBCg4Djr9XbpFH1",
+  "tags": []
+}
