@@ -6,6 +6,8 @@ services:
       - "5678:5678"
     env_file:
       - ./.env
+    environment:
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
     volumes:
       - n8n_data:/home/node/.n8n
       - ./workflows_json:/home/node/workflows
@@ -27,8 +29,8 @@ services:
       - "5672:5672"
       - "15672:15672"
     environment:
-      RABBITMQ_DEFAULT_USER: guest
-      RABBITMQ_DEFAULT_PASS: guest
+      RABBITMQ_DEFAULT_USER: ${RABBIT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_PASS}
 
   web:
     build: ./ticket-manager-services/web
@@ -37,7 +39,7 @@ services:
       - "5000:5000"
     environment:
       DATABASE_URL: postgres://user:password@postgres:5432/taskdb
-      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+      RABBITMQ_URL: amqp://${RABBIT_USER}:${RABBIT_PASS}@rabbitmq:5672
     depends_on:
       - postgres
       - rabbitmq
