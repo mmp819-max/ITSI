@@ -2,14 +2,16 @@
   "name": "Comunicación a los Departamentos",
   "nodes": [
     {
-      "parameters": {},
+      "parameters": {
+        "inputSource": "passthrough"
+      },
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
       "position": [
-        -96,
-        64
+        -48,
+        432
       ],
-      "id": "0d0409c3-19d9-420c-a9ea-5a5fe6e9d275",
+      "id": "6c1c83ff-80cc-4b7b-93c5-e59c83317113",
       "name": "When Executed by Another Workflow"
     },
     {
@@ -26,7 +28,7 @@
                 },
                 "conditions": [
                   {
-                    "leftValue": "area",
+                    "leftValue": "={{ $json.area }}",
                     "rightValue": "IT",
                     "operator": {
                       "type": "string",
@@ -49,7 +51,7 @@
                 "conditions": [
                   {
                     "id": "60a864a5-0578-4ef3-8e78-feba0502978f",
-                    "leftValue": "area",
+                    "leftValue": "={{ $json.area }}",
                     "rightValue": "RRHH",
                     "operator": {
                       "type": "string",
@@ -72,7 +74,7 @@
                 "conditions": [
                   {
                     "id": "f4f4fa98-0b0f-4f88-a466-fee902c7dc63",
-                    "leftValue": "area",
+                    "leftValue": "={{ $json.area }}",
                     "rightValue": "Finanzas",
                     "operator": {
                       "type": "string",
@@ -95,7 +97,7 @@
                 "conditions": [
                   {
                     "id": "456705f1-6919-4010-9b5f-41fc7a75a580",
-                    "leftValue": "area",
+                    "leftValue": "={{ $json.area }}",
                     "rightValue": "Legal",
                     "operator": {
                       "type": "string",
@@ -118,31 +120,8 @@
                 "conditions": [
                   {
                     "id": "096011b6-90db-457e-a11c-4bc11fe8f316",
-                    "leftValue": "area",
+                    "leftValue": "={{ $json.area }}",
                     "rightValue": "Ventas",
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals",
-                      "name": "filter.operator.equals"
-                    }
-                  }
-                ],
-                "combinator": "and"
-              }
-            },
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict",
-                  "version": 3
-                },
-                "conditions": [
-                  {
-                    "id": "05fccdd9-8f74-4010-ae1d-fb019f2096d3",
-                    "leftValue": "",
-                    "rightValue": "",
                     "operator": {
                       "type": "string",
                       "operation": "equals",
@@ -155,15 +134,17 @@
             }
           ]
         },
-        "options": {}
+        "options": {
+          "fallbackOutput": "extra"
+        }
       },
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        208,
-        0
+        256,
+        368
       ],
-      "id": "31f7f3c4-67db-4e17-87c6-345c8cf4aff5",
+      "id": "dc4f1032-9f47-4a44-a466-24cab881e61b",
       "name": "Switch"
     },
     {
@@ -185,9 +166,27 @@
         },
         "columns": {
           "mappingMode": "defineBelow",
-          "value": {},
+          "value": {
+            "Id": "={{ $json.id }}",
+            "Fecha de Solicitud": "={{ $json.created_at }}",
+            "Prioridad": "={{ $json.prioridad }}",
+            "Tipo de Incidencia": "={{ $json.tipo }}",
+            "Correo": "={{ $json.email }}",
+            "Asunto": "={{ $json.asunto }}",
+            "Descripción": "={{ $json.descripcion }}"
+          },
           "matchingColumns": [],
           "schema": [
+            {
+              "id": "Id",
+              "displayName": "Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
             {
               "id": "Fecha de Solicitud",
               "displayName": "Fecha de Solicitud",
@@ -251,14 +250,14 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        576,
-        400
+        624,
+        768
       ],
-      "id": "137d34d0-240f-4658-8ca4-5ee1d908ad02",
+      "id": "85fc195f-e75d-4e1c-8b86-b0666a530454",
       "name": "Añadir a Excel de Ventas",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "tqfTocMT07S3nx83",
+          "id": "UTR1NMzQl1lGgA8W",
           "name": "Google Sheets account"
         }
       }
@@ -283,16 +282,26 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Fecha de Solicitud": "fecha",
-            "Prioridad": "prioridad",
-            "Tipo de Incidencia": "incidencia",
-            "Correo": "correo",
-            "Asunto": "asunto",
-            "Descripción": "descripcion",
-            "Comentarios de la IA": "ai"
+            "Fecha de Solicitud": "={{ $json.created_at }}",
+            "Prioridad": "={{ $json.prioridad }}",
+            "Tipo de Incidencia": "={{ $json.tipo }}",
+            "Correo": "={{ $json.email }}",
+            "Descripción": "={{ $json.descripcion }}",
+            "Asunto": "={{ $json.asunto }}",
+            "Id": "={{ $json.id }}"
           },
           "matchingColumns": [],
           "schema": [
+            {
+              "id": "Id",
+              "displayName": "Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
             {
               "id": "Fecha de Solicitud",
               "displayName": "Fecha de Solicitud",
@@ -346,15 +355,6 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true
-            },
-            {
-              "id": "Comentarios de la IA",
-              "displayName": "Comentarios de la IA",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
             }
           ],
           "attemptToConvertTypes": false,
@@ -365,62 +365,61 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        544,
-        -336
+        592,
+        32
       ],
-      "id": "ca0f8d34-a578-4c2d-86cf-6729dfa97008",
+      "id": "ba8e475b-8f95-4f61-83c5-7c513f59f7fa",
       "name": "Añadir a Excel de IT",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "tqfTocMT07S3nx83",
+          "id": "UTR1NMzQl1lGgA8W",
           "name": "Google Sheets account"
         }
       }
     },
     {
       "parameters": {
-        "sendTo": "487b0d45-0082-47b9-b216-6ea7a2792150@emailhook.site",
-        "subject": "tipo prioridad: asunto",
-        "emailType": "text",
-        "message": "descripcion - comentario de la IA",
+        "sendTo": "c3dd7e53-72a8-45f8-997d-74bea6ec5e1d@emailhook.site",
+        "subject": "={{ $json.tipo }} {{ $json.prioridad }}: {{ $json.asunto }}",
+        "message": "=<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Nuevo Ticket RRHH</title>\n</head>\n<body style=\"margin:0; padding:0; background-color:#f4f6f8; font-family: Arial, Helvetica, sans-serif;\">\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n    <tr>\n      <td align=\"center\" style=\"padding:30px 0;\">\n        <table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#ffffff; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08);\">\n          \n          <!-- Header -->\n          <tr>\n            <td style=\"padding:20px 30px; background-color:#1f3c88; border-radius:8px 8px 0 0;\">\n              <h2 style=\"margin:0; color:#ffffff; font-size:20px;\">\n                📩 Nuevo ticket recibido – RRHH\n              </h2>\n            </td>\n          </tr>\n\n          <!-- Body -->\n          <tr>\n            <td style=\"padding:30px;\">\n              \n              <p style=\"font-size:14px; color:#333333; margin-bottom:20px;\">\n                Se ha recibido una nueva solicitud a través del formulario de tickets de Recursos Humanos.\n              </p>\n\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:14px; color:#333333;\">\n                <tr>\n                  <td style=\"padding:8px 0; font-weight:bold; width:180px;\">\n                    Email del solicitante:\n                  </td>\n                  <td style=\"padding:8px 0;\">\n                    {{ $json.email }}\n                  </td>\n                </tr>\n                <tr>\n                  <td style=\"padding:8px 0; font-weight:bold;\">\n                    Fecha de solicitud:\n                  </td>\n                  <td style=\"padding:8px 0;\">\n                    {{ $json.created_at }}\n                  </td>\n                </tr>\n              </table>\n\n              <hr style=\"border:none; border-top:1px solid #e0e0e0; margin:25px 0;\">\n\n              <p style=\"font-size:14px; font-weight:bold; margin-bottom:10px;\">\n                Descripción del ticket:\n              </p>\n\n              <div style=\"font-size:14px; color:#333333; line-height:1.6; background-color:#f9fafb; padding:15px; border-radius:6px;\">\n                {{ $json.descripcion }}\n              </div>\n\n            </td>\n          </tr>\n\n          <!-- Footer -->\n          <tr>\n            <td style=\"padding:15px 30px; background-color:#f4f6f8; border-radius:0 0 8px 8px;\">\n              <p style=\"font-size:12px; color:#777777; margin:0;\">\n                Este correo ha sido generado automáticamente.  \n                Por favor, no responder a este mensaje.\n              </p>\n            </td>\n          </tr>\n\n        </table>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>\n\n\n",
         "options": {}
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        544,
-        -176
+        592,
+        192
       ],
-      "id": "3bb429e4-4675-459e-bc28-05834f80fa5d",
+      "id": "4f8e1396-5094-44c3-947a-3b190898ef80",
       "name": "Enviar mensaje a RRHH",
       "webhookId": "91dc0924-726c-4fd3-84ef-98993709e2ff",
       "credentials": {
         "gmailOAuth2": {
-          "id": "xvMBF4jiwODVKWW7",
+          "id": "IGfaL3qSxxialL1q",
           "name": "Gmail account"
         }
       }
     },
     {
       "parameters": {
-        "sendTo": "487b0d45-0082-47b9-b216-6ea7a2792150@emailhook.site",
+        "sendTo": "c3dd7e53-72a8-45f8-997d-74bea6ec5e1d@emailhook.site",
         "subject": "Ticket Sin Clasificar",
         "emailType": "text",
-        "message": "Hay que clasificar el ticket con ID id y revisar el fallo en la clasificación.",
+        "message": "=Hay que clasificar el ticket con ID {{ $json.id }} y revisar el fallo en la clasificación.",
         "options": {}
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        224,
-        512
+        272,
+        880
       ],
-      "id": "153c29ca-ccdf-4b47-9905-5f59e0120252",
+      "id": "eb753629-b60b-4497-93c1-64b365a13ea6",
       "name": "Enviar ID al responsable de IT",
       "webhookId": "91dc0924-726c-4fd3-84ef-98993709e2ff",
       "credentials": {
         "gmailOAuth2": {
-          "id": "xvMBF4jiwODVKWW7",
+          "id": "IGfaL3qSxxialL1q",
           "name": "Gmail account"
         }
       }
@@ -432,34 +431,11 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        1424,
-        112
+        1472,
+        480
       ],
-      "id": "284fca34-e701-4b25-9d13-852fec4303db",
+      "id": "e27b9914-f7a9-4154-8daf-13b14e5894b2",
       "name": "Merge"
-    },
-    {
-      "parameters": {
-        "operation": "update",
-        "schema": {
-          "__rl": true,
-          "mode": "list",
-          "value": "public"
-        },
-        "table": {
-          "__rl": true,
-          "mode": "list",
-          "value": ""
-        }
-      },
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        1632,
-        112
-      ],
-      "id": "7018198f-a1b2-4de4-942a-98ea7d9e4d7d",
-      "name": "Actualizar Estado de Notificación"
     },
     {
       "parameters": {
@@ -480,7 +456,15 @@
         },
         "columns": {
           "mappingMode": "defineBelow",
-          "value": {},
+          "value": {
+            "Id": "={{ $json.id }}",
+            "Prioridad": "={{ $json.prioridad }}",
+            "Tipo de Incidencia": "={{ $json.tipo }}",
+            "Correo": "={{ $json.email }}",
+            "Asunto": "={{ $json.asunto }}",
+            "Descripción": "={{ $json.descripcion }}",
+            "Fecha de Solicitud": "={{ $json.created_at }}"
+          },
           "matchingColumns": [],
           "schema": [
             {
@@ -555,14 +539,14 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        576,
-        -16
+        624,
+        352
       ],
-      "id": "86fc954f-69f1-46e6-b7a4-71fc51905d7c",
+      "id": "4d990f06-a33a-4b8b-8f14-c6707833a24d",
       "name": "Añadir a Excel de Finanzas",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "tqfTocMT07S3nx83",
+          "id": "UTR1NMzQl1lGgA8W",
           "name": "Google Sheets account"
         }
       }
@@ -584,15 +568,15 @@
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        560,
-        192
+        608,
+        560
       ],
-      "id": "3f009ec5-a4fb-40cb-bdd2-d7f7722f17f7",
+      "id": "80ef63b7-8755-4afa-9282-08ad5dee9d12",
       "name": "Localizar Subdirectorio",
       "alwaysOutputData": true,
       "credentials": {
         "googleDriveOAuth2Api": {
-          "id": "xEGfjAnto7cyU6dD",
+          "id": "Oynu57e2Be6vjV2W",
           "name": "Google Drive account"
         }
       }
@@ -601,19 +585,19 @@
       "parameters": {
         "driveId": "sharedWithMe",
         "folderId": "={{ $json.id }}",
-        "title": "fecha-id.docs"
+        "title": "={{ $('Switch').item.json.prioridad }} - {{ $('Switch').item.json.tipo }} - {{ $('Switch').item.json.id }}"
       },
       "type": "n8n-nodes-base.googleDocs",
       "typeVersion": 2,
       "position": [
-        768,
-        192
+        816,
+        560
       ],
-      "id": "1657162d-562e-4dc1-8067-2ab214ce18bb",
+      "id": "02715e50-85ab-464d-82d0-87461fe5532b",
       "name": "Crear documento del caso",
       "credentials": {
         "googleDocsOAuth2Api": {
-          "id": "PDYOPHWTxEUMeysL",
+          "id": "j0TmU3XkJgIL6EMA",
           "name": "Google Docs account"
         }
       }
@@ -626,7 +610,7 @@
           "actionFields": [
             {
               "action": "insert",
-              "text": "Introducir datos"
+              "text": "=Solicitante: {{ $('Switch').item.json.email }}\nFecha de solicitud: {{ $('Switch').item.json.created_at }}\n\nAsunto: {{ $('Switch').item.json.asunto }}\n\n{{ $('Switch').item.json.descripcion }}\n"
             }
           ]
         }
@@ -634,14 +618,14 @@
       "type": "n8n-nodes-base.googleDocs",
       "typeVersion": 2,
       "position": [
-        976,
-        192
+        1024,
+        560
       ],
-      "id": "be6aebc4-4813-48e7-a6c5-774e6c5aaef0",
+      "id": "aebf895a-faed-429e-a355-7aa5684707c7",
       "name": "Insertar la Información",
       "credentials": {
         "googleDocsOAuth2Api": {
-          "id": "PDYOPHWTxEUMeysL",
+          "id": "j0TmU3XkJgIL6EMA",
           "name": "Google Docs account"
         }
       }
@@ -741,13 +725,7 @@
     },
     "Merge": {
       "main": [
-        [
-          {
-            "node": "Actualizar Estado de Notificación",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        []
       ]
     },
     "Añadir a Excel de Finanzas": {
@@ -797,13 +775,14 @@
   },
   "active": false,
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "availableInMCP": false
   },
-  "versionId": "1afdf42b-c4db-43f9-84d5-e2d572d45bf2",
+  "versionId": "b9f94fbb-9f06-4550-9030-ddf4bbdb3935",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "e00f7e2233919f8a67dc57d139fb51285389211e292b459b99519261615144fb"
+    "instanceId": "ac3900d217039ae8e76f4bc8c3f725ef80ff62195f985e6c9b0644dc0cb48ca4"
   },
-  "id": "WiTzd9RAbIByEUjr",
+  "id": "qBGVbt6RueHa79IbirkVa",
   "tags": []
 }
