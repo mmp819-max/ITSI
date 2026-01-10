@@ -773,10 +773,13 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
-    "availableInMCP": false
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "AakMKHn6zadVqsqI"
   },
   "versionId": "b9f94fbb-9f06-4550-9030-ddf4bbdb3935",
   "meta": {
