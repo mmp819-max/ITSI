@@ -33,8 +33,8 @@
       "name": "Recopilar Datos Formulario",
       "credentials": {
         "googleSheetsTriggerOAuth2Api": {
-          "id": "J9DCxcMtcFHTluEN",
-          "name": "Sheets Key"
+          "id": "VSEJtyf1JTu9L1aB",
+          "name": "Google Sheets Trigger account"
         }
       }
     },
@@ -65,8 +65,8 @@
       "name": "Message a model",
       "credentials": {
         "googlePalmApi": {
-          "id": "MvTgso6l2tF1v6e7",
-          "name": "Gemini Key"
+          "id": "fjwhyDOxGEd1RTg1",
+          "name": "Gemini"
         }
       }
     },
@@ -87,14 +87,15 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1264,
-        -32
+        1248,
+        -224
       ],
       "id": "f44a5947-e7d7-4526-bbaf-f9158774acbb",
       "name": "Insertar en BD"
     },
     {
       "parameters": {
+        "queue": "ticket_created",
         "options": {}
       },
       "type": "n8n-nodes-base.rabbitmq",
@@ -104,18 +105,18 @@
         -32
       ],
       "id": "a4dd8a6e-fb9d-473c-9992-b81f2fa51307",
-      "name": "RabbitMQ"
+      "name": "RabbitMQ",
+      "credentials": {
+        "rabbitmq": {
+          "id": "HQWAgHUCIWjnjwgK",
+          "name": "RabbitMQ"
+        }
+      }
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
-            {
-              "id": "ed7dadeb-3bae-4582-92b4-12aa13df1149",
-              "name": "Fecha",
-              "value": "={{ $('Recopilar Datos Formulario').item.json['Marca temporal'] }}",
-              "type": "string"
-            },
             {
               "id": "5e9b84c4-b565-40f5-bde9-bfee62b6cc33",
               "name": "Email Solicitante",
@@ -328,6 +329,138 @@
       ],
       "id": "04b6ebbe-0511-4720-993c-f66d46fee6da",
       "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tickets",
+          "mode": "list",
+          "cachedResultName": "tickets"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email_solicitante": "={{ $json['Email Solicitante'] }}",
+            "asunto": "={{ $json.Asunto }}",
+            "descripcion": "={{ $json['Descripción'] }}",
+            "tipo_ticket": "={{ $json['Tipo Ticket'] }}",
+            "departamento": "={{ $json.Departamento }}",
+            "prioridad": "={{ $json.Prioridad }}",
+            "id": 0
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email_solicitante",
+              "displayName": "email_solicitante",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "asunto",
+              "displayName": "asunto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "descripcion",
+              "displayName": "descripcion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tipo_ticket",
+              "displayName": "tipo_ticket",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "departamento",
+              "displayName": "departamento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prioridad",
+              "displayName": "prioridad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1232,
+        -32
+      ],
+      "id": "72b04202-639b-4927-8351-db22ca330d45",
+      "name": "Insert rows in a table",
+      "credentials": {
+        "postgres": {
+          "id": "t9aNfWEb6ygIA4yN",
+          "name": "Postgres account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -356,13 +489,7 @@
     },
     "Insertar en BD": {
       "main": [
-        [
-          {
-            "node": "RabbitMQ",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        []
       ]
     },
     "Spliter": {
@@ -398,7 +525,7 @@
       "main": [
         [
           {
-            "node": "Insertar en BD",
+            "node": "Insert rows in a table",
             "type": "main",
             "index": 0
           }
@@ -411,16 +538,27 @@
           }
         ]
       ]
+    },
+    "Insert rows in a table": {
+      "main": [
+        [
+          {
+            "node": "RabbitMQ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "5ef60fd0-931a-4178-84a5-8c62d0d0a747",
+  "versionId": "76a311ca-bf24-431f-af18-fe4223bedba1",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "e00f7e2233919f8a67dc57d139fb51285389211e292b459b99519261615144fb"
+    "instanceId": "319986759b638439149a6118be738781068a4ffad3778200e020da7d7b1139dc"
   },
   "id": "okBCg4Djr9XbpFH1",
   "tags": []
