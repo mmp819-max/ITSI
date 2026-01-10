@@ -1,12 +1,11 @@
 CREATE TABLE IF NOT EXISTS tickets (
   id SERIAL PRIMARY KEY,
-  fecha TIMESTAMP NULL,
-  email_solicitante TEXT,
-  asunto TEXT,
-  descripcion TEXT,
-  tipo_ticket TEXT,
-  departamento TEXT,
-  prioridad TEXT,
+  email_solicitante VARCHAR(255),
+  asunto VARCHAR(255),
+  descripcion VARCHAR(255),
+  tipo_ticket VARCHAR(255),
+  departamento VARCHAR(255),
+  prioridad VARCHAR(255),
   created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
 );
 
