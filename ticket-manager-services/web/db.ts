@@ -14,14 +14,12 @@ export const initDB = async () => {
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-        estado VARCHAR(20) CHECK (estado IN ('nuevo', 'en_proceso', 'bloqueado', 'cerrado')) DEFAULT 'nuevo',
         prioridad VARCHAR(20) CHECK (prioridad IN ('baja', 'media', 'alta', 'critica')),
         area VARCHAR(20) CHECK (area IN ('IT', 'RRHH', 'Finanzas', 'Legal', 'Ventas')),
         asunto VARCHAR(255) NOT NULL,
         descripcion TEXT,
-        recomendacion_ia TEXT,
-        score_confianza_ia REAL,
-        solicitante_email VARCHAR(255)
+        solicitante_email VARCHAR(255),
+        tipo_ticket VARCHAR(20)
       );
     `);
   } finally {
