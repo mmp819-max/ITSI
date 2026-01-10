@@ -72,29 +72,6 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "3b2daa9b-e96b-4232-8373-7ce455ca6594",
-              "name": "BD",
-              "value": "Ticket registrado! (En verdad no)",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        1248,
-        -224
-      ],
-      "id": "f44a5947-e7d7-4526-bbaf-f9158774acbb",
-      "name": "Insertar en BD"
-    },
-    {
-      "parameters": {
         "queue": "ticket_created",
         "options": {}
       },
@@ -351,8 +328,7 @@
             "descripcion": "={{ $json['Descripción'] }}",
             "tipo_ticket": "={{ $json['Tipo Ticket'] }}",
             "departamento": "={{ $json.Departamento }}",
-            "prioridad": "={{ $json.Prioridad }}",
-            "id": 0
+            "prioridad": "={{ $json.Prioridad }}"
           },
           "matchingColumns": [
             "id"
@@ -366,7 +342,7 @@
               "display": true,
               "type": "number",
               "canBeUsedToMatch": true,
-              "removed": false
+              "removed": true
             },
             {
               "id": "fecha",
@@ -487,11 +463,6 @@
         ]
       ]
     },
-    "Insertar en BD": {
-      "main": [
-        []
-      ]
-    },
     "Spliter": {
       "main": [
         [
@@ -555,7 +526,7 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "76a311ca-bf24-431f-af18-fe4223bedba1",
+  "versionId": "03e995fe-0224-4918-9600-a37d7087413e",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "319986759b638439149a6118be738781068a4ffad3778200e020da7d7b1139dc"
