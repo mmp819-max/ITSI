@@ -35,7 +35,7 @@
       "name": "Recopilar Datos Formulario",
       "credentials": {
         "googleSheetsTriggerOAuth2Api": {
-          "id": "VXl2SnlvJK3MQYpo",
+          "id": "VSEJtyf1JTu9L1aB",
           "name": "Google Sheets Trigger account"
         }
       }
@@ -44,9 +44,9 @@
       "parameters": {
         "modelId": {
           "__rl": true,
-          "value": "models/gemini-2.5-pro",
+          "value": "models/gemini-flash-lite-latest",
           "mode": "list",
-          "cachedResultName": "models/gemini-2.5-pro"
+          "cachedResultName": "models/gemini-flash-lite-latest"
         },
         "messages": {
           "values": [
@@ -67,8 +67,8 @@
       "name": "Message a model",
       "credentials": {
         "googlePalmApi": {
-          "id": "zDGE6VxWSLMhIRGl",
-          "name": "Google Gemini(PaLM) Api account"
+          "id": "fjwhyDOxGEd1RTg1",
+          "name": "Gemini"
         }
       }
     },
@@ -87,8 +87,8 @@
       "name": "RabbitMQ",
       "credentials": {
         "rabbitmq": {
-          "id": "baULNztO147l9NMt",
-          "name": "RabbitMQ account"
+          "id": "HQWAgHUCIWjnjwgK",
+          "name": "RabbitMQ"
         }
       }
     },
@@ -123,13 +123,13 @@
             {
               "id": "f681d116-5946-4d06-bb8a-30dbcaf0109f",
               "name": "Departamento",
-              "value": "={{ $json.content.parts[0].text.split('|')[0] }}",
+              "value": "={{ ($json.content.parts[0].text.split('|')[0] || '').toUpperCase() }}",
               "type": "string"
             },
             {
               "id": "1ebf8804-38e0-4d6a-8bb9-e8a421c42e00",
               "name": "Prioridad",
-              "value": "={{ $json.content.parts[0].text.split('|')[1] }}",
+              "value": "={{ ($json.content.parts[0].text.split('|')[1] || '').toUpperCase() }}",
               "type": "string"
             }
           ]
@@ -178,7 +178,7 @@
             {
               "id": "458066d4-a5ff-4dec-a5aa-5460387df8c3",
               "leftValue": "={{ $json.Departamento }}",
-              "rightValue": "Finanzas",
+              "rightValue": "FINANZAS",
               "operator": {
                 "type": "string",
                 "operation": "equals",
@@ -188,7 +188,7 @@
             {
               "id": "2d23cc03-f289-4f03-a8fc-5296479136b0",
               "leftValue": "={{ $json.Departamento }}",
-              "rightValue": "Legal",
+              "rightValue": "LEGAL",
               "operator": {
                 "type": "string",
                 "operation": "equals",
@@ -198,7 +198,7 @@
             {
               "id": "ce13e6c7-54be-46c4-8c21-cf4a37caf73a",
               "leftValue": "={{ $json.Departamento }}",
-              "rightValue": "Ventas",
+              "rightValue": "VENTAS",
               "operator": {
                 "type": "string",
                 "operation": "equals",
@@ -426,7 +426,7 @@
       "name": "Insert rows in a table",
       "credentials": {
         "postgres": {
-          "id": "99asQNfACGjDb4pu",
+          "id": "t9aNfWEb6ygIA4yN",
           "name": "Postgres account"
         }
       }
@@ -523,10 +523,10 @@
     "callerPolicy": "workflowsFromSameOwner",
     "errorWorkflow": "Z3X_o75ETbTJE0roLG4Sx"
   },
-  "versionId": "581bdd29-df84-4efc-9dad-adae2198e325",
+  "versionId": "54d2e583-f1a3-4ae1-bd16-925c45e31e71",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "ac3900d217039ae8e76f4bc8c3f725ef80ff62195f985e6c9b0644dc0cb48ca4"
+    "instanceId": "319986759b638439149a6118be738781068a4ffad3778200e020da7d7b1139dc"
   },
   "id": "ir7MPoFqwc5KUQu6Qjcgl",
   "tags": []

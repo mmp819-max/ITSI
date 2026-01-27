@@ -9,15 +9,15 @@
       "type": "n8n-nodes-base.rabbitmqTrigger",
       "typeVersion": 1,
       "position": [
-        -304,
-        192
+        416,
+        384
       ],
-      "id": "7f635be8-92b3-4b70-85c2-842981fd113f",
+      "id": "8305f5e4-2464-4801-83f6-e1be62a26511",
       "name": "RabbitMQ Trigger",
       "credentials": {
         "rabbitmq": {
-          "id": "baULNztO147l9NMt",
-          "name": "RabbitMQ account"
+          "id": "HQWAgHUCIWjnjwgK",
+          "name": "RabbitMQ"
         }
       }
     },
@@ -29,10 +29,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -112,
-        192
+        608,
+        384
       ],
-      "id": "587db141-4d23-4f63-9701-088b4e4a4d24",
+      "id": "2242bade-55e0-4431-9fd2-bb9305bd7663",
       "name": "Format Data"
     },
     {
@@ -60,10 +60,10 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.3,
       "position": [
-        208,
-        192
+        928,
+        384
       ],
-      "id": "49aa8656-7a8a-4ab3-8380-d6ac4ceb81be",
+      "id": "009d4ef6-1efa-4f03-a31d-555304572d3f",
       "name": "Call 'Comunicación a los Departamentos'"
     },
     {
@@ -125,10 +125,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        32,
-        192
+        752,
+        384
       ],
-      "id": "388ab0df-22fe-488b-b9fb-54751a958838",
+      "id": "80922a77-7e10-4a4f-80f9-840b0432a230",
       "name": "Edit Fields"
     }
   ],
@@ -176,10 +176,10 @@
     "callerPolicy": "workflowsFromSameOwner",
     "errorWorkflow": "aSrZ4k6CMr3sxZhY"
   },
-  "versionId": "e01ba039-6c13-4c62-be45-c13ad4b8a935",
+  "versionId": "242f8639-97ab-45c8-a732-6c85a5912bd6",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "ac3900d217039ae8e76f4bc8c3f725ef80ff62195f985e6c9b0644dc0cb48ca4"
+    "instanceId": "319986759b638439149a6118be738781068a4ffad3778200e020da7d7b1139dc"
   },
   "id": "9N_hT0mecRv1N3eXLlp92",
   "tags": []

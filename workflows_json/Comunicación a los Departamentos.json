@@ -75,7 +75,7 @@
                   {
                     "id": "f4f4fa98-0b0f-4f88-a466-fee902c7dc63",
                     "leftValue": "={{ $json.area }}",
-                    "rightValue": "Finanzas",
+                    "rightValue": "FINANZAS",
                     "operator": {
                       "type": "string",
                       "operation": "equals",
@@ -98,7 +98,7 @@
                   {
                     "id": "456705f1-6919-4010-9b5f-41fc7a75a580",
                     "leftValue": "={{ $json.area }}",
-                    "rightValue": "Legal",
+                    "rightValue": "LEGAL",
                     "operator": {
                       "type": "string",
                       "operation": "equals",
@@ -121,7 +121,7 @@
                   {
                     "id": "096011b6-90db-457e-a11c-4bc11fe8f316",
                     "leftValue": "={{ $json.area }}",
-                    "rightValue": "Ventas",
+                    "rightValue": "VENTAS",
                     "operator": {
                       "type": "string",
                       "operation": "equals",
@@ -257,7 +257,7 @@
       "name": "Añadir a Excel de Ventas",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "UTR1NMzQl1lGgA8W",
+          "id": "445S2qcFMipCbuLe",
           "name": "Google Sheets account"
         }
       }
@@ -372,14 +372,14 @@
       "name": "Añadir a Excel de IT",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "UTR1NMzQl1lGgA8W",
+          "id": "445S2qcFMipCbuLe",
           "name": "Google Sheets account"
         }
       }
     },
     {
       "parameters": {
-        "sendTo": "c3dd7e53-72a8-45f8-997d-74bea6ec5e1d@emailhook.site",
+        "sendTo": "={{$env.WEBHOOK_URL}}",
         "subject": "={{ $json.tipo }} {{ $json.prioridad }}: {{ $json.asunto }}",
         "message": "=<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Nuevo Ticket RRHH</title>\n</head>\n<body style=\"margin:0; padding:0; background-color:#f4f6f8; font-family: Arial, Helvetica, sans-serif;\">\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n    <tr>\n      <td align=\"center\" style=\"padding:30px 0;\">\n        <table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#ffffff; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08);\">\n          \n          <!-- Header -->\n          <tr>\n            <td style=\"padding:20px 30px; background-color:#1f3c88; border-radius:8px 8px 0 0;\">\n              <h2 style=\"margin:0; color:#ffffff; font-size:20px;\">\n                📩 Nuevo ticket recibido – RRHH\n              </h2>\n            </td>\n          </tr>\n\n          <!-- Body -->\n          <tr>\n            <td style=\"padding:30px;\">\n              \n              <p style=\"font-size:14px; color:#333333; margin-bottom:20px;\">\n                Se ha recibido una nueva solicitud a través del formulario de tickets de Recursos Humanos.\n              </p>\n\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:14px; color:#333333;\">\n                <tr>\n                  <td style=\"padding:8px 0; font-weight:bold; width:180px;\">\n                    Email del solicitante:\n                  </td>\n                  <td style=\"padding:8px 0;\">\n                    {{ $json.email }}\n                  </td>\n                </tr>\n                <tr>\n                  <td style=\"padding:8px 0; font-weight:bold;\">\n                    Fecha de solicitud:\n                  </td>\n                  <td style=\"padding:8px 0;\">\n                    {{ $json.created_at }}\n                  </td>\n                </tr>\n              </table>\n\n              <hr style=\"border:none; border-top:1px solid #e0e0e0; margin:25px 0;\">\n\n              <p style=\"font-size:14px; font-weight:bold; margin-bottom:10px;\">\n                Descripción del ticket:\n              </p>\n\n              <div style=\"font-size:14px; color:#333333; line-height:1.6; background-color:#f9fafb; padding:15px; border-radius:6px;\">\n                {{ $json.descripcion }}\n              </div>\n\n            </td>\n          </tr>\n\n          <!-- Footer -->\n          <tr>\n            <td style=\"padding:15px 30px; background-color:#f4f6f8; border-radius:0 0 8px 8px;\">\n              <p style=\"font-size:12px; color:#777777; margin:0;\">\n                Este correo ha sido generado automáticamente.  \n                Por favor, no responder a este mensaje.\n              </p>\n            </td>\n          </tr>\n\n        </table>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>\n\n\n",
         "options": {}
@@ -395,14 +395,14 @@
       "webhookId": "91dc0924-726c-4fd3-84ef-98993709e2ff",
       "credentials": {
         "gmailOAuth2": {
-          "id": "IGfaL3qSxxialL1q",
+          "id": "VnQ4SaYdjIcBG8ow",
           "name": "Gmail account"
         }
       }
     },
     {
       "parameters": {
-        "sendTo": "c3dd7e53-72a8-45f8-997d-74bea6ec5e1d@emailhook.site",
+        "sendTo": "={{$env.WEBHOOK_URL}}",
         "subject": "Ticket Sin Clasificar",
         "emailType": "text",
         "message": "=Hay que clasificar el ticket con ID {{ $json.id }} y revisar el fallo en la clasificación.",
@@ -419,7 +419,7 @@
       "webhookId": "91dc0924-726c-4fd3-84ef-98993709e2ff",
       "credentials": {
         "gmailOAuth2": {
-          "id": "IGfaL3qSxxialL1q",
+          "id": "VnQ4SaYdjIcBG8ow",
           "name": "Gmail account"
         }
       }
@@ -546,7 +546,7 @@
       "name": "Añadir a Excel de Finanzas",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "UTR1NMzQl1lGgA8W",
+          "id": "445S2qcFMipCbuLe",
           "name": "Google Sheets account"
         }
       }
@@ -576,7 +576,7 @@
       "alwaysOutputData": true,
       "credentials": {
         "googleDriveOAuth2Api": {
-          "id": "Oynu57e2Be6vjV2W",
+          "id": "Yxn2hrIp337T3OEW",
           "name": "Google Drive account"
         }
       }
@@ -597,7 +597,7 @@
       "name": "Crear documento del caso",
       "credentials": {
         "googleDocsOAuth2Api": {
-          "id": "j0TmU3XkJgIL6EMA",
+          "id": "GUflJr6RN1hJ3cn5",
           "name": "Google Docs account"
         }
       }
@@ -625,7 +625,7 @@
       "name": "Insertar la Información",
       "credentials": {
         "googleDocsOAuth2Api": {
-          "id": "j0TmU3XkJgIL6EMA",
+          "id": "GUflJr6RN1hJ3cn5",
           "name": "Google Docs account"
         }
       }
@@ -781,10 +781,10 @@
     "callerPolicy": "workflowsFromSameOwner",
     "errorWorkflow": "AakMKHn6zadVqsqI"
   },
-  "versionId": "b9f94fbb-9f06-4550-9030-ddf4bbdb3935",
+  "versionId": "3779a380-055f-4a31-9aa8-9a1754d17254",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "ac3900d217039ae8e76f4bc8c3f725ef80ff62195f985e6c9b0644dc0cb48ca4"
+    "instanceId": "319986759b638439149a6118be738781068a4ffad3778200e020da7d7b1139dc"
   },
   "id": "qBGVbt6RueHa79IbirkVa",
   "tags": []

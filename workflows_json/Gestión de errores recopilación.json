@@ -14,7 +14,7 @@
     },
     {
       "parameters": {
-        "sendTo": "c3dd7e53-72a8-45f8-997d-74bea6ec5e1d@emailhook.site",
+        "sendTo": "={{$env.WEBHOOK_URL}}",
         "subject": "PROBLEMA EN LOS WORKFLOWS DE TICKETS",
         "emailType": "text",
         "message": "=Problema sin identificar en el flujo de recopilación.",
@@ -31,7 +31,7 @@
       "webhookId": "91dc0924-726c-4fd3-84ef-98993709e2ff",
       "credentials": {
         "gmailOAuth2": {
-          "id": "IGfaL3qSxxialL1q",
+          "id": "VnQ4SaYdjIcBG8ow",
           "name": "Gmail account"
         }
       }
@@ -56,9 +56,9 @@
     "executionOrder": "v1",
     "availableInMCP": false
   },
-  "versionId": "0c64f58a-8674-4c05-8e6e-ee6952d2512f",
+  "versionId": "887f96d1-efd9-4627-95dc-6cd6de318434",
   "meta": {
-    "instanceId": "ac3900d217039ae8e76f4bc8c3f725ef80ff62195f985e6c9b0644dc0cb48ca4"
+    "instanceId": "319986759b638439149a6118be738781068a4ffad3778200e020da7d7b1139dc"
   },
   "id": "Z3X_o75ETbTJE0roLG4Sx",
   "tags": []
