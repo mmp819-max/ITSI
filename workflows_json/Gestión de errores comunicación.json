@@ -1,0 +1,65 @@
+{
+  "name": "Gestión de errores comunicación",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a512bea4-4613-42ee-aedf-6b569cdf99ca",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "c3dd7e53-72a8-45f8-997d-74bea6ec5e1d@emailhook.site",
+        "subject": "PROBLEMA EN LOS WORKFLOWS DE TICKETS",
+        "emailType": "text",
+        "message": "=Problema sin identificar en el flujo de comunicación.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        0
+      ],
+      "id": "0bedde23-d988-4bbc-b104-120f58157f36",
+      "name": "Enviar ID al responsable de IT",
+      "webhookId": "4ac22600-282e-4636-b042-fabb603a29ba",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "IGfaL3qSxxialL1q",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Enviar ID al responsable de IT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "5e66a42b-82a3-4863-8d62-04c6badebdbd",
+  "meta": {
+    "instanceId": "ac3900d217039ae8e76f4bc8c3f725ef80ff62195f985e6c9b0644dc0cb48ca4"
+  },
+  "id": "AakMKHn6zadVqsqI",
+  "tags": []
+}

@@ -1,11 +1,5 @@
 {
-  "updatedAt": "2026-01-06T20:28:24.304Z",
-  "createdAt": "2026-01-06T20:16:06.307Z",
-  "id": "8uP9pvDVVtLB9Gg868Ir5",
   "name": "Consumidor",
-  "description": null,
-  "active": false,
-  "isArchived": false,
   "nodes": [
     {
       "parameters": {
@@ -15,46 +9,17 @@
       "type": "n8n-nodes-base.rabbitmqTrigger",
       "typeVersion": 1,
       "position": [
-        0,
-        96
+        -304,
+        192
       ],
-      "id": "f76bd831-0fb3-467c-82cb-8e8072e00fd1",
+      "id": "7f635be8-92b3-4b70-85c2-842981fd113f",
       "name": "RabbitMQ Trigger",
       "credentials": {
         "rabbitmq": {
-          "id": "4RN3EC7XEmGUBYTw",
+          "id": "baULNztO147l9NMt",
           "name": "RabbitMQ account"
         }
       }
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "d3be3440-aeb9-4433-9de5-e28c88ab4299",
-              "name": "Procesado por",
-              "value": "n8n",
-              "type": "string"
-            },
-            {
-              "id": "9e2cf826-0e05-4337-bdd7-1dbdf3b628ac",
-              "name": "Data",
-              "value": "={{ $json.content }}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        224,
-        0
-      ],
-      "id": "bb93997e-c3a3-40c5-80d3-be260f27a5ee",
-      "name": "Edit Fields"
     },
     {
       "parameters": {
@@ -64,22 +29,114 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        224,
+        -112,
         192
       ],
-      "id": "63fbd320-8efa-476a-a436-5995a4bbe6ff",
+      "id": "587db141-4d23-4f63-9701-088b4e4a4d24",
       "name": "Format Data"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "qBGVbt6RueHa79IbirkVa",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/qBGVbt6RueHa79IbirkVa",
+          "cachedResultName": "Comunicación a los Departamentos"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        208,
+        192
+      ],
+      "id": "49aa8656-7a8a-4ab3-8380-d6ac4ceb81be",
+      "name": "Call 'Comunicación a los Departamentos'"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a88c09e6-0fa2-4feb-9edd-2e1b8f3286d0",
+              "name": "id",
+              "value": "={{ $json.id }}",
+              "type": "number"
+            },
+            {
+              "id": "c45f63ab-b5cd-4214-822d-d0fd73c169a3",
+              "name": "asunto",
+              "value": "={{ $json.asunto }}",
+              "type": "string"
+            },
+            {
+              "id": "6200c36a-4bf4-46e0-8710-2de465d569f3",
+              "name": "descripcion",
+              "value": "={{ $json.descripcion }}",
+              "type": "string"
+            },
+            {
+              "id": "fca4a7be-5128-4960-8b2f-a3dee2068cb9",
+              "name": "prioridad",
+              "value": "={{ $json.prioridad }}",
+              "type": "string"
+            },
+            {
+              "id": "4216f988-fb85-46a6-bc1b-7fd89a2c94e1",
+              "name": "created_at",
+              "value": "={{ $json.created_at }}",
+              "type": "string"
+            },
+            {
+              "id": "6eb89e60-06aa-4394-b836-4005bfd90120",
+              "name": "email",
+              "value": "={{ $json.email_solicitante }}",
+              "type": "string"
+            },
+            {
+              "id": "c856ffec-f5c1-4d57-966a-fa63ddd76116",
+              "name": "area",
+              "value": "={{ $json.departamento }}",
+              "type": "string"
+            },
+            {
+              "id": "55c01541-8f18-435d-b630-d62f4e256c15",
+              "name": "tipo",
+              "value": "={{ $json.tipo_ticket }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        32,
+        192
+      ],
+      "id": "388ab0df-22fe-488b-b9fb-54751a958838",
+      "name": "Edit Fields"
     }
   ],
+  "pinData": {},
   "connections": {
     "RabbitMQ Trigger": {
       "main": [
         [
-          {
-            "node": "Edit Fields",
-            "type": "main",
-            "index": 0
-          },
           {
             "node": "Format Data",
             "type": "main",
@@ -88,43 +145,42 @@
         ]
       ]
     },
+    "Format Data": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Edit Fields": {
       "main": [
-        []
+        [
+          {
+            "node": "Call 'Comunicación a los Departamentos'",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
+  "active": true,
   "settings": {
     "executionOrder": "v1",
-    "availableInMCP": false
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "aSrZ4k6CMr3sxZhY"
   },
-  "staticData": null,
+  "versionId": "e01ba039-6c13-4c62-be45-c13ad4b8a935",
   "meta": {
-    "templateCredsSetupCompleted": true
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ac3900d217039ae8e76f4bc8c3f725ef80ff62195f985e6c9b0644dc0cb48ca4"
   },
-  "pinData": {},
-  "versionId": "aa9a47d2-1c2f-4b8c-aa2a-a389e78deef2",
-  "activeVersionId": null,
-  "versionCounter": 3,
-  "triggerCount": 0,
-  "tags": [],
-  "shared": [
-    {
-      "updatedAt": "2026-01-06T20:16:06.314Z",
-      "createdAt": "2026-01-06T20:16:06.314Z",
-      "role": "workflow:owner",
-      "workflowId": "8uP9pvDVVtLB9Gg868Ir5",
-      "projectId": "Ey6zesjEe7pKFQLq",
-      "project": {
-        "updatedAt": "2026-01-06T14:47:17.437Z",
-        "createdAt": "2026-01-06T14:19:23.736Z",
-        "id": "Ey6zesjEe7pKFQLq",
-        "name": "Anass El Jabiry Kaddir <aek676@inlumine.ual.es>",
-        "type": "personal",
-        "icon": null,
-        "description": null,
-        "creatorId": "28ff0503-14b4-408a-8064-16add73cae82"
-      }
-    }
-  ]
+  "id": "9N_hT0mecRv1N3eXLlp92",
+  "tags": []
 }
