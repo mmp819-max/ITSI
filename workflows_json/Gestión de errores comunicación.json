@@ -14,7 +14,7 @@
     },
     {
       "parameters": {
-        "sendTo": "={{$env.WEBHOOK_URL}}",
+        "sendTo": "={{$env.WEBHOOK_URL_EMAIL}}",
         "subject": "PROBLEMA EN LOS WORKFLOWS DE TICKETS",
         "emailType": "text",
         "message": "=Problema sin identificar en el flujo de comunicación.",
@@ -56,7 +56,7 @@
     "executionOrder": "v1",
     "availableInMCP": false
   },
-  "versionId": "d6af2a47-6583-4e6b-a211-3ffe82f17de9",
+  "versionId": "561adac4-0c24-4e05-b592-e0cc7a947533",
   "meta": {
     "instanceId": "319986759b638439149a6118be738781068a4ffad3778200e020da7d7b1139dc"
   },

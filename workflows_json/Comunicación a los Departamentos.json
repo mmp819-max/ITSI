@@ -379,7 +379,7 @@
     },
     {
       "parameters": {
-        "sendTo": "={{$env.WEBHOOK_URL}}",
+        "sendTo": "={{$env.WEBHOOK_URL_EMAIL}}",
         "subject": "={{ $json.tipo }} {{ $json.prioridad }}: {{ $json.asunto }}",
         "message": "=<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Nuevo Ticket RRHH</title>\n</head>\n<body style=\"margin:0; padding:0; background-color:#f4f6f8; font-family: Arial, Helvetica, sans-serif;\">\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n    <tr>\n      <td align=\"center\" style=\"padding:30px 0;\">\n        <table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#ffffff; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08);\">\n          \n          <!-- Header -->\n          <tr>\n            <td style=\"padding:20px 30px; background-color:#1f3c88; border-radius:8px 8px 0 0;\">\n              <h2 style=\"margin:0; color:#ffffff; font-size:20px;\">\n                📩 Nuevo ticket recibido – RRHH\n              </h2>\n            </td>\n          </tr>\n\n          <!-- Body -->\n          <tr>\n            <td style=\"padding:30px;\">\n              \n              <p style=\"font-size:14px; color:#333333; margin-bottom:20px;\">\n                Se ha recibido una nueva solicitud a través del formulario de tickets de Recursos Humanos.\n              </p>\n\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:14px; color:#333333;\">\n                <tr>\n                  <td style=\"padding:8px 0; font-weight:bold; width:180px;\">\n                    Email del solicitante:\n                  </td>\n                  <td style=\"padding:8px 0;\">\n                    {{ $json.email }}\n                  </td>\n                </tr>\n                <tr>\n                  <td style=\"padding:8px 0; font-weight:bold;\">\n                    Fecha de solicitud:\n                  </td>\n                  <td style=\"padding:8px 0;\">\n                    {{ $json.created_at }}\n                  </td>\n                </tr>\n              </table>\n\n              <hr style=\"border:none; border-top:1px solid #e0e0e0; margin:25px 0;\">\n\n              <p style=\"font-size:14px; font-weight:bold; margin-bottom:10px;\">\n                Descripción del ticket:\n              </p>\n\n              <div style=\"font-size:14px; color:#333333; line-height:1.6; background-color:#f9fafb; padding:15px; border-radius:6px;\">\n                {{ $json.descripcion }}\n              </div>\n\n            </td>\n          </tr>\n\n          <!-- Footer -->\n          <tr>\n            <td style=\"padding:15px 30px; background-color:#f4f6f8; border-radius:0 0 8px 8px;\">\n              <p style=\"font-size:12px; color:#777777; margin:0;\">\n                Este correo ha sido generado automáticamente.  \n                Por favor, no responder a este mensaje.\n              </p>\n            </td>\n          </tr>\n\n        </table>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>\n\n\n",
         "options": {}
@@ -402,7 +402,7 @@
     },
     {
       "parameters": {
-        "sendTo": "={{$env.WEBHOOK_URL}}",
+        "sendTo": "={{$env.WEBHOOK_URL_EMAIL}}",
         "subject": "Ticket Sin Clasificar",
         "emailType": "text",
         "message": "=Hay que clasificar el ticket con ID {{ $json.id }} y revisar el fallo en la clasificación.",
@@ -576,7 +576,7 @@
       "alwaysOutputData": true,
       "credentials": {
         "googleDriveOAuth2Api": {
-          "id": "Yxn2hrIp337T3OEW",
+          "id": "LCNSwVq1U17RBvFi",
           "name": "Google Drive account"
         }
       }
@@ -781,7 +781,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "errorWorkflow": "AakMKHn6zadVqsqI"
   },
-  "versionId": "3779a380-055f-4a31-9aa8-9a1754d17254",
+  "versionId": "1f90a7ca-d710-4719-bb42-d66ac3b03176",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "319986759b638439149a6118be738781068a4ffad3778200e020da7d7b1139dc"
